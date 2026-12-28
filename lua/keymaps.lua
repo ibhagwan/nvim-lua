@@ -62,19 +62,27 @@ if utils.is_root() then
 else
   -- replace common actions with fzf-lua
   map("n", "<C-z>", "<cmd>detach<CR>", { desc = "Detach current neovim instance" })
+  local function ensure_fzflua(fn)
+    return function(...)
+      require("lz.n").trigger_load({ "fzf-lua" })
+      fn(...)
+    end
+  end
   map(
     { "n", "v", "i" }, "<C-x><C-f>",
-    function() require("fzf-lua").complete_path({ file_icons = true }) end,
+    ensure_fzflua(function() require("fzf-lua").complete_path({ file_icons = true }) end),
     { silent = true, desc = "Fuzzy complete path" }
   )
 
   map(
-    { "n", "v", "i" }, "<C-x><C-l>", function() require("fzf-lua").complete_line() end,
+    { "n", "v", "i" }, "<C-x><C-l>",
+    ensure_fzflua(function() require("fzf-lua").complete_line() end),
     { silent = true, desc = "Fuzzy complete line" }
   )
 
   map(
-    { "n", "v", "i" }, "<C-x><C-s>", function() require("fzf-lua").spell_suggest() end,
+    { "n", "v", "i" }, "<C-x><C-s>",
+    ensure_fzflua(function() require("fzf-lua").spell_suggest() end),
     { silent = true, desc = "Fuzzy complete spelling" }
   )
 end
@@ -97,6 +105,12 @@ map("c", "<C-e>", "<end>", {})
 -- Terminal mappings
 map("t", "<C-w>", [[<C-\><C-n><C-w>]], {})
 map("t", "<M-r>", [['<C-\><C-N>"'.nr2char(getchar()).'pi']], { expr = true })
+
+-- Workaround for Nvim 0.14's libghostty terminal backend forwarding Ctrl-M as
+-- CSI-u instead of CR to child programs (shells, fzf, etc.).
+if vim.fn.has("nvim-0.14") == 1 then
+  map("t", "<C-M>", "<CR>", { desc = "Send CR to terminal (Ctrl-M)" })
+end
 
 -- TMUX aware navigation
 for _, k in ipairs({ "h", "j", "k", "l", "o" }) do

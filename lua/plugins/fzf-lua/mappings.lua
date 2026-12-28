@@ -38,6 +38,7 @@ local keys = {
   { "<F1>", function() require "fzf-lua".helptags() end, desc = "Help Pages" },
   -- find
   { "<C-p>", function() require "fzf-lua".files() end, desc = "Find Files" },
+  { "<C-t>", function() require "fzf-lua".files() end, desc = "Find Files" },
   -- { "<C-p>", function() require("fzf-lua-frecency").frecency({ display_score = true, cwd_only = true, fzf_opts = { ["--no-sort"] = false } }) end, desc = "Frecency (project)" },
   { "<C-k>", function() require "fzf-lua".zoxide() end, desc = "Zoxide" },
   {
@@ -61,7 +62,7 @@ local keys = {
     function()
       require "fzf-lua".history({
         cwd = vim.uv.cwd(),
-        cwd_header = true,
+        cwd_header = false,
         cwd_only = true,
         include_current_session = true,
       })

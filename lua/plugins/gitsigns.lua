@@ -35,8 +35,6 @@ return {
   data = {
     event = "BufReadPre",
     after = function()
-      -- Local fix for clean filters (git-crypt) when gitsigns is loaded upstream.
-      require("lib.gitsigns_patch").apply()
       require("gitsigns").setup({
         signs = { change = { text = "┋" } },
         signs_staged = { change = { text = "┋" } },

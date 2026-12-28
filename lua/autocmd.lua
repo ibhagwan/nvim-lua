@@ -334,3 +334,15 @@ augroup("ibhagwan/LspAttach", function(g)
     end,
   })
 end)
+
+augroup("ibhagwan/HerdrScrollbackCopyMode", function(g)
+  aucmd({ "BufWinEnter" }, {
+    group = g,
+    pattern = "herdr-scrollback-*.txt",
+    callback = function(args)
+      if vim.api.nvim_win_is_valid(args.win) then
+        require("herdr_copy_mode").configure(args.buf, args.win)
+      end
+    end,
+  })
+end)

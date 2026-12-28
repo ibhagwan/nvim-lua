@@ -19,6 +19,7 @@ return {
           jsonc = { "prettier", "prettierd", stop_after_first = true },
           json5 = { "prettier", "prettierd", stop_after_first = true },
           javascript = { "prettier", "prettierd", stop_after_first = true },
+          typescript = { "prettier", "prettierd", stop_after_first = true },
         },
       })
     end,
